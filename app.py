@@ -6,9 +6,11 @@ Run with ``streamlit run app.py``.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TypeAlias
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 Value: TypeAlias = bool | int | float | str
@@ -340,73 +342,32 @@ def run_scenario(scenario: Scenario) -> tuple[TraceEvent, ...]:
     return tuple(events)
 
 
-def main() -> None:
-    st.set_page_config(page_title="The Adaptive Agent", page_icon="✦", layout="wide")
-    st.title("The Adaptive Agent")
-    st.caption(
-        "Reality-aware planning: detect broken assumptions, verify replacements, "
-        "and keep every decision auditable."
-    )
+def load_demo_html() -> str:
+    """Load the browser demo and inline its local CSS and JavaScript assets."""
+    app_directory = Path(__file__).resolve().parent
+    html = (app_directory / "index.html").read_text(encoding="utf-8")
+    styles = (app_directory / "styles.css").read_text(encoding="utf-8")
+    script = (app_directory / "app.js").read_text(encoding="utf-8")
 
-    scenario_by_id = {scenario.id: scenario for scenario in SCENARIOS}
-    selected_id = st.selectbox(
-        "Choose a scenario",
-        options=tuple(scenario_by_id),
-        format_func=lambda scenario_id: scenario_by_id[scenario_id].title,
-    )
-    scenario = scenario_by_id[selected_id]
-    decision = detect_contradiction(
-        scenario.signal, (scenario.assumption,), TrustPolicy()
-    )
-
-    plan_column, model_column = st.columns(2)
-    with plan_column:
-        st.subheader("Active plan")
-        st.write(scenario.initial_plan)
-    with model_column:
-        st.subheader("Explicit world-model assumption")
-        st.write(
-            f"{scenario.assumption.label}: "
-            f"{scenario.assumption.operator} {scenario.assumption.expected}"
+    stylesheet_tag = '<link rel="stylesheet" href="styles.css" />'
+    script_tag = '<script src="app.js"></script>'
+    if html.count(stylesheet_tag) != 1 or html.count(script_tag) != 1:
+        raise RuntimeError(
+            "Expected one local stylesheet link and one app.js script tag in index.html."
         )
 
-    st.subheader("Incoming signal")
-    st.json(
-        {
-            "field": scenario.signal.field,
-            "value": scenario.signal.value,
-            "evidence": scenario.signal.evidence,
-            "source": scenario.signal.source,
-            "source_verified": scenario.signal.source_verified,
-            "confidence": scenario.signal.confidence,
-            "quorum": scenario.signal.quorum,
-        }
+    html = html.replace(stylesheet_tag, f"<style>\n{styles}\n</style>", 1)
+    return html.replace(script_tag, f"<script>\n{script}\n</script>", 1)
+
+
+def main() -> None:
+    st.set_page_config(
+        page_title="The Adaptive Agent",
+        page_icon="✦",
+        layout="wide",
+        initial_sidebar_state="collapsed",
     )
-    st.write(f"**Detector:** {decision.reason}")
-    if decision.adaptation_allowed:
-        st.success("Trusted contradiction detected. A replacement plan may be staged.")
-    elif decision.is_contradicted:
-        st.error("Untrusted contradiction contained. The active plan remains unchanged.")
-    else:
-        st.info("No contradiction detected. The active plan remains unchanged.")
-
-    if st.button("Run scenario", type="primary", key=f"run-{scenario.id}"):
-        st.session_state[f"trace-{scenario.id}"] = run_scenario(scenario)
-
-    st.subheader("Adaptation trace")
-    trace = st.session_state.get(f"trace-{scenario.id}")
-    if trace is None:
-        st.info("Run the scenario to display its decision trace and outcome.")
-        return
-
-    for event in trace:
-        with st.container(border=True):
-            st.caption(event.tag)
-            st.markdown(f"**{event.title}**")
-            if event.tag == "SILENT FAILURE · FALSE SUCCESS":
-                st.error(event.body)
-            else:
-                st.write(event.body)
+    components.html(load_demo_html(), height=2700, scrolling=True)
 
 
 if __name__ == "__main__":

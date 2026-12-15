@@ -6,7 +6,7 @@ A dependency-free interactive demo of a reality-aware planning loop:
 
 The agent continuously validates its world model, replans when trusted signals contradict assumptions, and logs transparent “I changed my mind because...” traces without losing context.
 
-The browser demo includes two production-style scenarios with explicit counterfactual silent failures, plus an adversarial test showing how an untrusted contradictory signal is contained instead of steering the agent. `app.py` provides a Streamlit interface for the structured decision model and scenario traces.
+The browser demo includes two production-style scenarios with explicit counterfactual silent failures, plus an adversarial test showing how an untrusted contradictory signal is contained instead of steering the agent. `app.py` hosts the same interface in Streamlit by embedding `index.html` with its local CSS and JavaScript.
 
 ## Run locally
 
