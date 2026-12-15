@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Adaptive Agent — a plan that knows when reality changed." />
+    <title>The Adaptive Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>ADAPTIVE<span class="brand-muted">/AGENT</span></span>
+      </a>
+      <div class="topbar-status"><span class="pulse"></span> SYSTEM ONLINE <span class="topbar-divider"></span> SIMULATION MODE</div>
+      <div class="topbar-date">OCT 25, 2026 <span class="dot">·</span> 20:50</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="line"></span> REALITY-AWARE PLANNING</div>
+        <h1>Plans are only useful<br /><em>until reality changes.</em></h1>
+        <p class="hero-copy">An agent that observes its world, catches broken assumptions, and changes its mind <strong>before</strong> the plan becomes the problem.</p>
+        <div class="hero-meta">
+          <span><b>01</b> PLAN</span><span class="arrow">→</span><span><b>02</b> EXECUTE</span><span class="arrow">→</span><span><b>03</b> OBSERVE</span><span class="arrow">→</span><span class="meta-active"><b>04</b> RE-EVALUATE</span>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <aside class="scenario-panel">
+          <div class="section-label">SCENARIOS <span>02 + 01 FAILURE TEST</span></div>
+          <div id="scenario-list" class="scenario-list"></div>
+          <div class="containment-note">
+            <span class="shield">◇</span>
+            <div><strong>Containment is a feature</strong><br /><span>Low-confidence signals never get to steer the agent.</span></div>
+          </div>
+        </aside>
+
+        <section class="run-panel">
+          <div class="run-header">
+            <div>
+              <div class="section-label">LIVE RUN <span id="run-id">RUN—WAITING</span></div>
+              <h2 id="scenario-title">Select a scenario to begin</h2>
+            </div>
+            <button id="run-button" class="run-button" disabled><span class="play">▶</span> RUN SCENARIO</button>
+          </div>
+
+          <div class="state-grid">
+            <div class="state-card">
+              <div class="card-label">WORLD MODEL <span id="world-confidence">—</span></div>
+              <div class="world-state" id="world-state">Awaiting a scenario</div>
+              <div id="assumption-list" class="assumption-list" aria-label="Explicit world-model assumptions"></div>
+              <div class="signal" id="signal"><span class="signal-dot"></span><span id="signal-text">No signal</span></div>
+            </div>
+            <div class="state-card">
+              <div class="card-label">ACTIVE PLAN <span id="plan-version">v—</span></div>
+              <div id="plan-name" class="plan-name">No plan loaded</div>
+              <div id="plan-steps" class="plan-steps"></div>
+            </div>
+          </div>
+
+          <div class="trace-header">
+            <div class="section-label">ADAPTATION TRACE <span id="trace-count">0 EVENTS</span></div>
+            <div class="legend"><span class="legend-dot observe"></span> OBSERVE <span class="legend-dot change"></span> CHANGED MIND <span class="legend-dot guard"></span> GUARDED</div>
+          </div>
+          <div id="trace" class="trace">
+            <div class="empty-trace"><span>◌</span><p>Run a scenario to watch the agent<br />notice, reason, and adapt in real time.</p></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="thesis">
+        <div class="section-label">THE THESIS <span>2026 → 2028</span></div>
+        <div class="thesis-grid">
+          <h2>Adaptation is not indecision.<br /><em>It is operational competence.</em></h2>
+          <p>Production agents will be judged less by whether their first plan was perfect and more by whether they detect when it stopped being true. The winning architecture makes uncertainty explicit, treats observations as evidence—not commands—and makes every revision legible to the people responsible for outcomes. Two years from now, “why did it change its mind?” should have a first-class answer.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>THE ADAPTIVE AGENT</span><span>BUILT FOR A MOVING WORLD <b>✦</b></span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
